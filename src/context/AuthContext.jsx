@@ -60,6 +60,13 @@ export function AuthProvider({ children }) {
   const [session, setSession] = useState(null);
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
+  const [kycInfo, setKycInfo] = useState({
+    status: 'unverified',
+    verified_at: null,
+    masked_aadhaar: null,
+    masked_mobile: null,
+    reference_id: null
+  });
   const [loading, setLoading] = useState(true);
   const [googleEnabled, setGoogleEnabled] = useState(null);
 
@@ -286,14 +293,52 @@ export function AuthProvider({ children }) {
     setProfile(null);
   }, []);
 
+  const refreshKycStatus = useCallback(async () => {
+    try {
+      const res = await RentablesAPI.getKycStatus();
+      const next = {
+        status: res?.status || 'unverified',
+        verified_at: res?.verified_at || null,
+        masked_aadhaar: res?.masked_aadhaar || null,
+        masked_mobile: res?.masked_mobile || null,
+        reference_id: res?.reference_id || null
+      };
+      if (mountedRef.current) setKycInfo(next);
+      return next;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  useEffect(() => {
+    if (user?.id) {
+      void refreshKycStatus();
+    } else {
+      setKycInfo({
+        status: 'unverified',
+        verified_at: null,
+        masked_aadhaar: null,
+        masked_mobile: null,
+        reference_id: null
+      });
+    }
+  }, [user?.id, refreshKycStatus]);
+
   const resolvedUserEmail = user?.email || user?.user_metadata?.email || '';
   const isAdmin = Boolean(user && isAdminEmail(resolvedUserEmail));
   const role = isAdmin ? 'admin' : 'user';
+  const isKycVerified =
+    kycInfo.status === 'verified' ||
+    profile?.kyc_status === 'verified' ||
+    user?.user_metadata?.kyc_status === 'verified';
 
   const value = {
     user,
     session,
     profile,
+    kycInfo,
+    isKycVerified,
+    refreshKycStatus,
     role,
     isAdmin,
     loading,

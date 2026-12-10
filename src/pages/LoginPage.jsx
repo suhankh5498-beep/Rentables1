@@ -201,29 +201,34 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#134252] flex flex-col lg:grid lg:grid-cols-12">
+    <div className="min-h-screen bg-[#F7F4EE] text-[#162024] flex flex-col lg:grid lg:grid-cols-12">
       {/* Desktop Left Showcase Panel */}
-      <aside className="hidden lg:flex lg:col-span-6 bg-white border-r border-slate-200/80 p-12 xl:p-16 flex-col justify-between relative overflow-hidden">
+      <aside className="hidden lg:flex lg:col-span-6 bg-[#0D313D] text-[#FAF5EC] border-r border-white/10 p-12 xl:p-16 flex-col justify-between relative overflow-hidden">
+        <div className="absolute inset-0 rbl-grid-pattern opacity-60 pointer-events-none" />
         <div
           aria-hidden="true"
-          className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gradient-to-br from-[#28B49E]/15 via-[#F4A255]/15 to-[#E2664B]/10 blur-2xl pointer-events-none"
+          className="absolute -top-24 -right-24 w-96 h-96 rounded-full pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(242, 177, 52, 0.16) 0%, rgba(40, 180, 158, 0.08) 45%, transparent 72%)'
+          }}
         />
 
         <Link to="/" className="relative z-10 flex items-center gap-3 w-fit group">
-          <div className="w-11 h-11 rounded-2xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-center p-1.5 group-hover:border-[#28B49E] transition-colors">
+          <div className="w-10 h-10 rounded-xl bg-[#FAF7F1] border border-white/20 flex items-center justify-center p-1.5 group-hover:scale-105 transition-transform duration-300 ease-expo">
             <RentablesTriangleMark animated={false} className="w-full h-full" />
           </div>
-          <span className="font-heading font-extrabold text-xl tracking-tight text-[#134252]">
+          <span className="font-heading font-bold text-lg tracking-[-0.02em] text-[#FAF5EC]">
             RENTABLES
           </span>
         </Link>
 
         <div className="relative z-10 max-w-md my-auto py-8">
           <div className="mb-6">
-            <RentablesTriangleMark animated={false} className="w-28 h-28" />
+            <RentablesTriangleMark animated={false} className="w-24 h-24" />
           </div>
           <div
-            className="flex items-center font-heading font-extrabold tracking-tight leading-none text-[#134252]"
+            className="flex items-center font-heading font-bold tracking-[-0.03em] leading-none text-[#FAF5EC]"
             style={{ fontSize: 'clamp(2.25rem, 3.6vw, 3rem)' }}
           >
             <span>Rent</span>
@@ -232,37 +237,37 @@ export default function LoginPage() {
             </span>
             <span>bles</span>
           </div>
-          <p className="mt-2 font-heading font-bold uppercase text-xs tracking-[0.2em] text-[#134252]/80">
+          <p className="mt-2.5 font-heading font-semibold uppercase text-[11px] tracking-[0.2em] text-[#F2B134]">
             ACCESS OVER OWNERSHIP
           </p>
-          <p className="mt-5 text-sm text-slate-600 leading-relaxed">
-            Shop live verified storefronts, track real-time warehouse stock, and manage merchant inventory from one unified marketplace.
+          <p className="mt-4 text-sm text-[#FAF5EC]/75 leading-relaxed max-w-[48ch]">
+            Shop live verified storefronts, rent neighbor-owned gear, and settle safely with 50/50 escrow protection.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3.5 text-xs">
+          <div className="mt-8 flex flex-col gap-3 text-xs">
             {[
               {
                 icon: 'bolt',
-                accent: 'text-[#28B49E] bg-[#28B49E]/10',
+                accent: 'text-[#28B49E] bg-[#28B49E]/15',
                 title: 'Live Multi-Vendor Inventory',
                 desc: 'Real-time stock counters backed directly by Supabase Postgres.'
               },
               {
                 icon: 'verified_user',
-                accent: 'text-[#E2664B] bg-[#E2664B]/10',
+                accent: 'text-[#F2B134] bg-[#F2B134]/15',
                 title: 'Verified Merchants & Specs',
                 desc: 'Full material, dimension, and warranty transparency on every SKU.'
               },
               {
                 icon: 'shield_lock',
-                accent: 'text-[#F4A255] bg-[#F4A255]/15',
+                accent: 'text-[#8CD843] bg-[#8CD843]/15',
                 title: 'PKCE Auth & Google Sign-In',
                 desc: 'Secure session protection and instant profile synchronization.'
               }
             ].map((item, idx) => (
               <div
                 key={idx}
-                className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F8FAFC] border border-slate-200/75"
+                className="flex items-start gap-3 p-3.5 rounded-2xl bg-white/[0.05] border border-white/10"
               >
                 <span
                   className={`material-symbols-outlined text-[20px] p-2 rounded-xl shrink-0 ${item.accent}`}
@@ -270,16 +275,16 @@ export default function LoginPage() {
                   {item.icon}
                 </span>
                 <div>
-                  <h3 className="font-heading font-bold text-[#134252]">{item.title}</h3>
-                  <p className="text-slate-500 mt-0.5">{item.desc}</p>
+                  <h3 className="font-heading font-bold text-[#FAF5EC]">{item.title}</h3>
+                  <p className="text-[#FAF5EC]/65 mt-0.5">{item.desc}</p>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        <p className="relative z-10 text-xs text-slate-400 font-medium">
-          Rentables Commerce & Verified Gear Network
+        <p className="relative z-10 text-[11px] text-[#FAF5EC]/50 font-medium tracking-wide">
+          Rentables Commerce &amp; Verified Gear Network
         </p>
       </aside>
 
@@ -288,7 +293,7 @@ export default function LoginPage() {
         <div className="w-full max-w-md mb-4 flex items-center justify-between">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-[#134252] text-xs font-bold text-[#134252] transition-colors shadow-2xs"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#134454]/15 hover:border-[#134454] text-xs font-bold text-[#134454] transition-all active:scale-[0.98]"
           >
             <span className="material-symbols-outlined text-[16px]">arrow_back</span>
             <span>Back to Rentables</span>
@@ -298,19 +303,19 @@ export default function LoginPage() {
         {/* Compact Mobile Brand Header */}
         <div className="lg:hidden flex flex-col items-center mb-6 text-center">
           <RentablesTriangleMark animated={false} className="w-16 h-16 mb-2" />
-          <div className="flex items-center font-heading font-extrabold text-2xl tracking-tight text-[#134252]">
+          <div className="flex items-center font-heading font-bold text-2xl tracking-[-0.025em] text-[#134454]">
             <span>Rent</span>
             <span className="inline-flex items-center mx-[0.04em]">
               <RentablesTriangleMark animated={false} isMini className="w-[0.78em] h-[0.78em]" />
             </span>
             <span>bles</span>
           </div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#134252]/70 mt-1">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#134454]/70 mt-1">
             ACCESS OVER OWNERSHIP
           </p>
         </div>
 
-        <div className="w-full max-w-md bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-200/50 p-6 sm:p-8 flex flex-col gap-5">
+        <div className="w-full max-w-md bg-white rounded-3xl border border-[#134454]/15 shadow-elevated p-6 sm:p-8 flex flex-col gap-5 rbl-enter-up">
           {mode === 'verify-inbox' ? (
             <div className="flex flex-col items-center text-center py-4 gap-4">
               <div className="w-14 h-14 rounded-2xl bg-[#28B49E]/15 text-[#28B49E] flex items-center justify-center">

@@ -1,5 +1,22 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import {
+  LayoutGrid,
+  Cpu,
+  Headphones,
+  Camera,
+  Tent,
+  Wrench,
+  Gamepad2,
+  ArrowRight,
+  PlayCircle,
+  ShieldCheck,
+  Sparkles,
+  Plus,
+  Camera as CameraPlus,
+  CheckCircle2,
+  Lock
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useRentables } from '../context/RentablesContext';
 import {
@@ -7,50 +24,50 @@ import {
   deleteGearListing,
   subscribeToGearListings
 } from '../services/gearService';
-import { StaggerReveal, StaggerItem } from '../components/StaggerReveal';
+import { StaggerReveal, StaggerItem, ScrollReveal } from '../components/StaggerReveal';
 import GearListingCard from '../components/GearListingCard';
 
 const CATEGORY_RAILS = [
-  { id: 'all', label: 'All Deals', icon: 'apps' },
-  { id: 'electronics', label: 'Electronics', icon: 'devices' },
-  { id: 'audio', label: 'Audio', icon: 'headphones' },
-  { id: 'cameras', label: 'Cameras', icon: 'photo_camera' },
-  { id: 'camping', label: 'Camping', icon: 'camping' },
-  { id: 'tools', label: 'Tools', icon: 'construction' },
-  { id: 'gaming', label: 'Gaming', icon: 'sports_esports' }
+  { id: 'all', label: 'All Deals', Icon: LayoutGrid },
+  { id: 'electronics', label: 'Electronics', Icon: Cpu },
+  { id: 'audio', label: 'Audio', Icon: Headphones },
+  { id: 'cameras', label: 'Cameras', Icon: Camera },
+  { id: 'camping', label: 'Camping', Icon: Tent },
+  { id: 'tools', label: 'Tools', Icon: Wrench },
+  { id: 'gaming', label: 'Gaming', Icon: Gamepad2 }
 ];
 
 const HERO_SLIDES = [
   {
     id: 0,
     tag: 'PEER GEAR MARKETPLACE',
-    tagClass: 'bg-[#F2B134] text-[#134454]',
-    title: 'Access Over Ownership — Verified Local Gear',
+    tagClass: 'bg-[#F2B134] text-[#0D313D]',
+    title: 'Access Over Ownership — Verified Local Gear.',
     subtitle:
-      'Rent real neighbor-owned cameras, audio gear, tools, and gaming kits with 50/50 escrow protection.',
-    ctaLabel: 'Explore Catalog →',
+      'Rent neighbor-owned cameras, audio rigs, tools, and gaming kits backed by 50/50 escrow protection and two-stage courier inspection.',
+    ctaLabel: 'Explore Catalog',
     ctaTo: '/browse',
-    secondaryLabel: 'Open Merchant Portal',
+    secondaryLabel: 'Merchant Portal',
     secondaryTo: '/merchant',
-    bgClass: 'bg-gradient-to-r from-[#134454] via-[#175567] to-[#1D6A80] text-[#FAF5EC]',
-    statTitle: 'Protection',
-    statValue: '50/50',
+    statTitle: 'Escrow Split',
+    statValue: '50 / 50',
+    statSub: 'Upfront + On Delivery',
     statColor: 'text-[#8CD843]'
   },
   {
     id: 1,
     tag: 'EARN FROM IDLE GEAR',
-    tagClass: 'bg-[#8CD843] text-[#134454]',
-    title: 'Turn Your Unused Equipment Into Passive Income',
+    tagClass: 'bg-[#28B49E] text-[#0D313D]',
+    title: 'Turn Idle Equipment Into Recurring Income.',
     subtitle:
-      'Upload photos, set your daily rental rate, and start earning safely with KYC-verified renters.',
-    ctaLabel: 'Browse Categories →',
+      'List your gear in minutes, keep 97.5% of every rental, and lend safely to Aadhaar KYC-verified neighbors.',
+    ctaLabel: 'Browse Categories',
     ctaTo: '/browse',
     secondaryLabel: 'Manage Rentals',
     secondaryTo: '/renter',
-    bgClass: 'bg-gradient-to-r from-[#1E2A2F] via-[#134454] to-[#1A4E5E] text-[#FAF5EC]',
-    statTitle: 'Safety Shield',
-    statValue: 'ACTIVE',
+    statTitle: 'Owner Payout',
+    statValue: '97.5%',
+    statSub: '2.5% Protection Fee',
     statColor: 'text-[#F2B134]'
   }
 ];
@@ -113,130 +130,227 @@ export default function HomePage() {
     }
   };
 
+  const activeSlide = HERO_SLIDES[slide];
+
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 w-full flex-1 flex flex-col gap-6 pt-5 sm:pt-6 pb-12">
-      {/* 1. Category Quick-Pills Strip */}
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 w-full flex-1 flex flex-col gap-7 pt-5 sm:pt-7 pb-14">
+      {/* 1. Category Quick-Pills Rail */}
       <section
         aria-label="Categories"
-        className="bg-white rounded-2xl border border-[#134454]/12 p-3 sm:p-4 shadow-xs"
+        className="bg-white rounded-2xl border border-[#134454]/12 px-3 py-3 sm:px-5 sm:py-3.5 shadow-xs"
       >
-        <div className="flex items-center justify-between gap-3 overflow-x-auto no-scrollbar">
-          {CATEGORY_RAILS.map((cat) => (
+        <div className="flex items-center justify-between gap-2.5 overflow-x-auto no-scrollbar">
+          {CATEGORY_RAILS.map(({ id, label, Icon }) => (
             <Link
-              key={cat.id}
-              to={cat.id === 'all' ? '/browse' : `/browse?category=${cat.id}`}
-              className="flex flex-col items-center gap-1.5 min-w-[68px] sm:min-w-[82px] group shrink-0"
+              key={id}
+              to={id === 'all' ? '/browse' : `/browse?category=${id}`}
+              className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#FAF7F1] hover:bg-[#134454] border border-[#134454]/10 hover:border-[#134454] text-[#134454] hover:text-[#FAF5EC] group shrink-0 transition-all duration-200 ease-expo active:scale-[0.98]"
             >
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#FAF5EC] border border-[#134454]/15 group-hover:border-[#F2B134] group-hover:bg-[#134454] text-[#134454] group-hover:text-[#F2B134] flex items-center justify-center transition-all shadow-xs">
-                <span className="material-symbols-outlined text-[22px] sm:text-[24px]">
-                  {cat.icon}
-                </span>
-              </div>
-              <span className="text-[11px] font-bold text-[#1E2A2F] group-hover:text-[#134454] whitespace-nowrap">
-                {cat.label}
-              </span>
+              <Icon
+                className="w-4 h-4 text-[#067D62] group-hover:text-[#F2B134] transition-colors shrink-0"
+                strokeWidth={2}
+              />
+              <span className="text-xs font-semibold whitespace-nowrap">{label}</span>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* 2. Hero Banner */}
+      {/* 2. Architectural Editorial Hero */}
       <StaggerItem slot="hero">
-        <section className="relative rounded-3xl overflow-hidden shadow-md border border-[#134454]/15">
-          <div className="overflow-hidden">
-            <div
-              className="flex transition-transform duration-500 ease-out"
-              style={{ transform: `translateX(-${slide * 100}%)` }}
-            >
-              {HERO_SLIDES.map((s) => (
-                <div
-                  key={s.id}
-                  className={`min-w-full ${s.bgClass} p-6 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6`}
-                >
-                  <div className="max-w-xl">
-                    <div className="flex items-center gap-2 flex-wrap mb-3">
-                      <span
-                        className={`inline-block px-3 py-1 rounded-full ${s.tagClass} text-[10px] font-extrabold uppercase tracking-wider`}
-                      >
-                        {s.tag}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-bold text-[#FAF5EC]">
-                        <span className="w-2 h-2 rounded-full bg-[#8CD843] animate-pulse" />
-                        {gearListings.length} Community Gear Listed
-                      </span>
-                    </div>
-                    <h1 className="font-heading font-extrabold text-xl sm:text-3xl leading-tight">
-                      {s.title}
-                    </h1>
-                    <p className="text-xs sm:text-sm text-[#FAF5EC]/85 mt-2 leading-relaxed">
-                      {s.subtitle}
-                    </p>
-                    <div className="mt-5 flex flex-wrap gap-3">
-                      <Link
-                        to={s.ctaTo}
-                        className="px-5 py-2.5 rounded-xl bg-[#F2B134] hover:bg-[#e5a425] text-[#134454] font-extrabold text-xs transition-colors shadow-sm"
-                      >
-                        {s.ctaLabel}
-                      </Link>
-                      <Link
-                        to={s.secondaryTo}
-                        className="px-5 py-2.5 rounded-xl bg-white/12 hover:bg-white/20 text-[#FAF5EC] border border-white/20 font-bold text-xs transition-colors"
-                      >
-                        {s.secondaryLabel}
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() => triggerLoginIntro(true)}
-                        className="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#FAF5EC]/85 hover:text-white border border-white/15 font-semibold text-[11px] inline-flex items-center gap-1 transition-colors"
-                        title="Preview Post-Login Brand Splash (?replayIntro=true)"
-                      >
-                        <span className="material-symbols-outlined text-[14px]">play_circle</span>
-                        <span>Replay Intro</span>
-                      </button>
-                    </div>
-                  </div>
+        <section className="relative rounded-3xl overflow-hidden bg-[#0D313D] text-[#FAF5EC] border border-[#134454]/30 shadow-elevated">
+          {/* Architectural Grid + Ambient Radial Light */}
+          <div className="absolute inset-0 rbl-grid-pattern pointer-events-none opacity-75" />
+          <div
+            className="absolute -top-24 -right-24 w-96 h-96 rounded-full pointer-events-none"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(242, 177, 52, 0.16) 0%, rgba(40, 180, 158, 0.08) 45%, transparent 72%)'
+            }}
+          />
 
-                  <div className="hidden lg:flex items-center gap-4 bg-white/10 backdrop-blur-xs rounded-2xl p-5 border border-white/15 shrink-0">
-                    <div className="text-right">
-                      <span className="block text-[10px] uppercase tracking-wider text-[#FAF5EC]/75 font-bold">
-                        {s.statTitle}
-                      </span>
-                      <span className={`font-heading font-extrabold text-2xl ${s.statColor}`}>
-                        {s.statValue}
-                      </span>
-                    </div>
-                    <div className="h-10 w-px bg-white/15" />
-                    <div className="text-left">
-                      <span className="block text-[10px] uppercase tracking-wider text-[#FAF5EC]/75 font-bold">
-                        Live Gear
-                      </span>
-                      <span className="font-heading font-extrabold text-2xl text-[#FAF5EC]">
-                        {gearListings.length}
-                      </span>
-                    </div>
+          <div className="relative z-10 p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Left Editorial Rail */}
+            <div className="lg:col-span-7 flex flex-col items-start">
+              <div className="flex items-center gap-2.5 flex-wrap mb-4">
+                <span
+                  className={`inline-flex items-center px-3 py-1 rounded-full ${activeSlide.tagClass} text-[10px] font-bold uppercase tracking-[0.14em]`}
+                >
+                  {activeSlide.tag}
+                </span>
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.08] border border-white/15 text-[11px] font-medium text-[#FAF5EC]/90 tabular-nums">
+                  <span className="w-2 h-2 rounded-full bg-[#8CD843] animate-pulse" />
+                  {gearListings.length} Community Gear Live
+                </span>
+              </div>
+
+              <h1 className="font-heading font-bold text-2xl sm:text-4xl lg:text-[42px] leading-[1.08] tracking-[-0.03em] text-[#FAF5EC] max-w-[20ch]">
+                {activeSlide.title}
+              </h1>
+
+              <p className="text-xs sm:text-sm text-[#FAF5EC]/80 mt-4 leading-relaxed max-w-[58ch]">
+                {activeSlide.subtitle}
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Link
+                  to={activeSlide.ctaTo}
+                  className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#F2B134] hover:bg-[#E4A122] active:scale-[0.98] text-[#0D313D] font-bold text-xs transition-all"
+                >
+                  <span>{activeSlide.ctaLabel}</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </Link>
+                <Link
+                  to={activeSlide.secondaryTo}
+                  className="px-5 py-3 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] active:scale-[0.98] text-[#FAF5EC] border border-white/15 font-semibold text-xs transition-all"
+                >
+                  {activeSlide.secondaryLabel}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => triggerLoginIntro(true)}
+                  className="px-3.5 py-3 rounded-xl bg-transparent hover:bg-white/[0.08] text-[#FAF5EC]/80 hover:text-white border border-white/10 font-medium text-xs inline-flex items-center gap-1.5 transition-all"
+                  title="Preview Post-Login Brand Splash (?replayIntro=true)"
+                >
+                  <PlayCircle className="w-4 h-4 text-[#28B49E]" strokeWidth={1.9} />
+                  <span>Replay Intro</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Right Interactive Escrow & Verification Card */}
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl bg-[#134454]/85 backdrop-blur-md border border-white/15 p-5 sm:p-6 flex flex-col gap-4">
+                <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+                  <div className="flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-[#28B49E]" strokeWidth={2.2} />
+                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#FAF5EC]/85">
+                      Rentables Escrow Protocol
+                    </span>
+                  </div>
+                  <span className="px-2 py-0.5 rounded-md bg-[#28B49E]/20 text-[#8CD843] text-[10px] font-bold">
+                    ACTIVE
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 tabular-nums">
+                  <div className="rounded-xl bg-[#0D313D]/80 border border-white/10 p-3.5">
+                    <span className="block text-[10px] uppercase tracking-wider text-[#FAF5EC]/60 font-semibold">
+                      {activeSlide.statTitle}
+                    </span>
+                    <span className={`font-heading font-bold text-2xl mt-1 block ${activeSlide.statColor}`}>
+                      {activeSlide.statValue}
+                    </span>
+                    <span className="block text-[10px] text-[#FAF5EC]/65 mt-0.5">
+                      {activeSlide.statSub}
+                    </span>
+                  </div>
+                  <div className="rounded-xl bg-[#0D313D]/80 border border-white/10 p-3.5">
+                    <span className="block text-[10px] uppercase tracking-wider text-[#FAF5EC]/60 font-semibold">
+                      Verified Gear
+                    </span>
+                    <span className="font-heading font-bold text-2xl mt-1 block text-[#FAF5EC]">
+                      {gearListings.length}
+                    </span>
+                    <span className="block text-[10px] text-[#FAF5EC]/65 mt-0.5">
+                      Admin-approved listings
+                    </span>
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
 
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
-            {HERO_SLIDES.map((s, idx) => (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => setSlide(idx)}
-                aria-label={`Slide ${idx + 1}`}
-                className={`h-1.5 rounded-full transition-all ${
-                  slide === idx ? 'w-6 bg-[#F2B134]' : 'w-2 bg-white/40 hover:bg-white/75'
-                }`}
-              />
-            ))}
+                <div className="flex flex-col gap-2 text-[11px] text-[#FAF5EC]/80">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#8CD843] shrink-0" />
+                    <span>Two-stage courier pickup &amp; return inspection</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Lock className="w-3.5 h-3.5 text-[#F2B134] shrink-0" />
+                    <span>UPI QR / UTR &amp; Cash-on-Delivery 50/50 settlement</span>
+                  </div>
+                </div>
+
+                {/* Slide Switcher */}
+                <div className="flex items-center justify-between pt-2 border-t border-white/10">
+                  <span className="text-[10px] font-semibold text-[#FAF5EC]/55 uppercase tracking-wider tabular-nums">
+                    0{slide + 1} / 0{HERO_SLIDES.length}
+                  </span>
+                  <div className="flex gap-1.5">
+                    {HERO_SLIDES.map((s, idx) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => setSlide(idx)}
+                        aria-label={`Slide ${idx + 1}`}
+                        className={`h-1.5 rounded-full transition-all duration-300 ${
+                          slide === idx ? 'w-7 bg-[#F2B134]' : 'w-2 bg-white/30 hover:bg-white/60'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
       </StaggerItem>
 
-      {/* 3. First-Gear Launchpad OR Real User-Uploaded Gear Grid */}
+      {/* 3. Editorial Asymmetric Trust Rail */}
+      <ScrollReveal>
+        <section
+          aria-label="How Rentables Protects Every Rental"
+          className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4"
+        >
+          <div className="md:col-span-5 bg-white rounded-2xl border border-[#134454]/12 p-5 flex flex-col justify-between gap-3">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#067D62]">
+                01 / Identity &amp; Escrow
+              </span>
+              <ShieldCheck className="w-4 h-4 text-[#067D62]" strokeWidth={2} />
+            </div>
+            <div>
+              <h2 className="font-heading font-bold text-base text-[#134454]">
+                50% Upfront, 50% on Handover
+              </h2>
+              <p className="text-xs text-[#536268] mt-1 leading-relaxed">
+                Pay half via UPI QR or COD to reserve your dates; settle the remaining half only
+                after inspecting the gear in person.
+              </p>
+            </div>
+          </div>
+
+          <div className="md:col-span-4 bg-[#FAF7F1] rounded-2xl border border-[#134454]/12 p-5 flex flex-col justify-between gap-3">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#134454]/70">
+                02 / Quality Gate
+              </span>
+              <Sparkles className="w-4 h-4 text-[#F2B134]" strokeWidth={2} />
+            </div>
+            <div>
+              <h2 className="font-heading font-bold text-base text-[#134454]">
+                Admin-Reviewed Listings
+              </h2>
+              <p className="text-xs text-[#536268] mt-1 leading-relaxed">
+                Every community upload is manually reviewed before going live so renters only see
+                verified hardware.
+              </p>
+            </div>
+          </div>
+
+          <div className="md:col-span-3 bg-[#134454] text-[#FAF5EC] rounded-2xl border border-[#134454] p-5 flex flex-col justify-between gap-3">
+            <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#F2B134]">
+              03 / Owner Yield
+            </span>
+            <div className="tabular-nums">
+              <span className="font-heading font-bold text-2xl block text-white">97.5%</span>
+              <p className="text-[11px] text-[#FAF5EC]/75 mt-1">
+                Direct payout to gear owners after our flat 2.5% protection cut.
+              </p>
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      {/* 4. First-Gear Launchpad OR Real User-Uploaded Gear Grid */}
       {gearError && (
         <div className="bg-red-50 border border-red-200 rounded-2xl p-4 text-xs text-red-700 font-semibold flex items-center justify-between gap-3">
           <span>{gearError}</span>
@@ -252,65 +366,68 @@ export default function HomePage() {
 
       {loadingGear ? (
         <section className="max-w-3xl mx-auto w-full my-6 px-6 py-12 bg-white rounded-3xl border border-[#134454]/12 animate-pulse flex flex-col items-center gap-3">
-          <div className="w-14 h-14 rounded-2xl bg-slate-200" />
-          <div className="h-6 w-56 rounded bg-slate-200" />
-          <div className="h-4 w-80 max-w-full rounded bg-slate-200" />
-          <div className="h-11 w-56 rounded-xl bg-slate-200 mt-2" />
+          <div className="w-14 h-14 rounded-2xl bg-[#EFEAE0]" />
+          <div className="h-6 w-56 rounded bg-[#EFEAE0]" />
+          <div className="h-4 w-80 max-w-full rounded bg-[#EFEAE0]" />
+          <div className="h-11 w-56 rounded-xl bg-[#EFEAE0] mt-2" />
         </section>
       ) : gearListings.length === 0 ? (
-        /* Clean Single-Button First-Gear Launchpad */
-        <section
-          aria-label="List Your First Gear for Rent"
-          className="w-full max-w-3xl mx-auto my-6 sm:my-10 px-6 py-12 bg-white rounded-3xl border-2 border-dashed border-[#28B49E]/45 shadow-sm text-center flex flex-col items-center gap-4"
-        >
-          <div className="w-14 h-14 rounded-2xl bg-[#28B49E]/12 border border-[#28B49E]/30 text-[#134252] flex items-center justify-center shadow-xs">
-            <span className="material-symbols-outlined text-[28px] text-[#28B49E]">
-              add_a_photo
-            </span>
-          </div>
-
-          <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#134252] tracking-tight">
-            Put Your Idle Gear to Work
-          </h2>
-
-          <p className="text-xs sm:text-sm text-[#1E2A2F]/70 max-w-lg leading-relaxed">
-            Upload your camera, audio kit, tools, or gaming gear and start earning safely on Rentables.
-          </p>
-
-          <button
-            type="button"
-            onClick={handleOpenListGear}
-            className="mt-2 inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-[#134252] hover:bg-[#195468] active:scale-[0.98] hover:-translate-y-0.5 text-white font-extrabold text-sm shadow-md hover:shadow-lg transition-all"
+        <ScrollReveal>
+          <section
+            aria-label="List Your First Gear for Rent"
+            className="relative overflow-hidden w-full max-w-3xl mx-auto my-6 sm:my-10 px-6 py-14 bg-white rounded-3xl border border-[#134454]/15 shadow-tactile text-center flex flex-col items-center gap-4"
           >
-            <span className="material-symbols-outlined text-[20px] text-[#F4A255]">
-              add_circle
-            </span>
-            <span>List Your First Gear for Rent</span>
-          </button>
-        </section>
+            <div className="absolute inset-0 rbl-dot-grid opacity-45 pointer-events-none" />
+            <div className="relative z-10 flex flex-col items-center gap-4">
+              <div className="w-14 h-14 rounded-2xl bg-[#067D62]/10 border border-[#067D62]/25 text-[#067D62] flex items-center justify-center">
+                <CameraPlus className="w-7 h-7" strokeWidth={1.8} />
+              </div>
+
+              <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#134454] tracking-[-0.025em]">
+                Put Your Idle Gear to Work
+              </h2>
+
+              <p className="text-xs sm:text-sm text-[#536268] max-w-[50ch] leading-relaxed">
+                Upload your camera, audio kit, tools, or gaming gear and start earning safely on
+                Rentables.
+              </p>
+
+              <button
+                type="button"
+                onClick={handleOpenListGear}
+                className="mt-2 inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#134454] hover:bg-[#0D313D] active:scale-[0.98] text-[#FAF5EC] font-bold text-sm transition-all"
+              >
+                <Plus className="w-4 h-4 text-[#F2B134]" strokeWidth={2.4} />
+                <span>List Your First Gear for Rent</span>
+              </button>
+            </div>
+          </section>
+        </ScrollReveal>
       ) : (
-        /* Real User-Uploaded Gear Catalog */
-        <section className="flex flex-col gap-4 pt-2">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <section className="flex flex-col gap-5 pt-1">
+          <div className="flex flex-wrap items-end justify-between gap-3 pb-3 border-b border-[#134454]/12">
             <div>
-              <h2 className="font-heading font-extrabold text-xl sm:text-2xl text-[#134252]">
+              <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#067D62] block mb-1">
+                Verified Peer Inventory
+              </span>
+              <h2 className="font-heading font-bold text-xl sm:text-2xl text-[#134454] tracking-[-0.025em] tabular-nums">
                 Community Gear for Rent ({gearListings.length})
               </h2>
-              <p className="text-xs text-[#1E2A2F]/65 mt-0.5">
-                Real equipment uploaded by verified Rentables members
+              <p className="text-xs text-[#536268] mt-0.5">
+                Real equipment uploaded and maintained by verified Rentables members
               </p>
             </div>
             <button
               type="button"
               onClick={handleOpenListGear}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#134252] hover:bg-[#195468] text-white text-xs font-extrabold shadow-xs transition-all"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#134454] hover:bg-[#0D313D] active:scale-[0.98] text-[#FAF5EC] text-xs font-bold transition-all"
             >
-              <span className="material-symbols-outlined text-[16px] text-[#F4A255]">add</span>
-              <span>+ List Another Gear</span>
+              <Plus className="w-4 h-4 text-[#F2B134]" strokeWidth={2.2} />
+              <span>List Another Gear</span>
             </button>
           </div>
 
-          <StaggerReveal className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+          <StaggerReveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {gearListings.map((gear, idx) => {
               const isOwner = Boolean(authUser?.id && gear.user_id === authUser.id);
               return (

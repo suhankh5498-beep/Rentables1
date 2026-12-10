@@ -6,6 +6,7 @@ import listingsRoutes from './routes/listings.routes.js';
 import ordersRoutes from './routes/orders.routes.js';
 import supportRoutes from './routes/support.routes.js';
 import adminRoutes from './routes/admin.routes.js';
+import kycRoutes from './routes/kyc.routes.js';
 import { getRequestSupabaseClient, SUPABASE_URL } from './config/supabaseAdmin.js';
 
 const app = express();
@@ -49,6 +50,7 @@ app.use('/api/listings', listingsRoutes);
 app.use('/api/orders', ordersRoutes);
 app.use('/api/support', supportRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/kyc', kycRoutes);
 
 // Compatibility endpoint for legacy state loader
 app.get('/api/state', async (req, res, next) => {

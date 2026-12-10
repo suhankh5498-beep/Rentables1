@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useRentables } from '../context/RentablesContext';
 
 /**
@@ -51,6 +51,46 @@ export function StaggerItem({
         ...style,
         animationDelay: shouldAnimate ? `${delayMs}ms` : undefined
       }}
+    >
+      {children}
+    </div>
+  );
+}
+
+/**
+ * ScrollReveal triggers a single subtle upward fade-in when a section enters the viewport.
+ */
+export function ScrollReveal({ children, className = '', delay = 0 }) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      data-visible={visible ? 'true' : 'false'}
+      className={`rbl-scroll-reveal ${className}`}
+      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
     >
       {children}
     </div>

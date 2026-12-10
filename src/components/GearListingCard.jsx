@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { MapPin, Trash2, ShoppingBag, ArrowRight, Minus, Plus } from 'lucide-react';
 import { useCart, normalizeGearForCart } from '../context/CartContext';
 
 export default function GearListingCard({ gear, isOwner = false, onDelete }) {
@@ -26,52 +27,60 @@ export default function GearListingCard({ gear, isOwner = false, onDelete }) {
   };
 
   return (
-    <article className="bg-white rounded-2xl border border-[#134252]/12 hover:border-[#28B49E]/60 shadow-xs hover:shadow-lg transition-all flex flex-col overflow-hidden h-full">
-      <Link to={`/item/${gear.id}`} className="relative aspect-[4/3] bg-[#F8FAFC] overflow-hidden block">
+    <article className="rbl-card rounded-2xl flex flex-col overflow-hidden h-full group">
+      <Link
+        to={`/item/${gear.id}`}
+        className="relative aspect-[4/3] bg-[#EFEAE0] overflow-hidden block border-b border-[#134454]/10"
+      >
         <img
           src={coverImg}
           alt={gear.title}
+          loading="lazy"
           onError={(e) => {
             e.currentTarget.onerror = null;
             e.currentTarget.src = '/assets/images/asset_01.jpg';
           }}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover transition-transform duration-500 ease-expo group-hover:scale-[1.04]"
         />
-        <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#134252]/90 text-white text-[9px] font-bold uppercase tracking-wider">
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0D313D]/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+        <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-[#0D313D]/85 backdrop-blur-xs text-[#FAF5EC] text-[9px] font-bold uppercase tracking-[0.12em]">
           {gear.category}
         </span>
-        <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-[#28B49E] text-white text-[9px] font-extrabold">
+        <span className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-[#FAF7F1]/95 border border-[#134454]/15 text-[#067D62] text-[9px] font-bold uppercase tracking-wider">
           {gear.condition}
         </span>
       </Link>
 
-      <div className="p-3.5 flex flex-col flex-1 justify-between gap-3">
+      <div className="p-4 flex flex-col flex-1 justify-between gap-3">
         <div>
-          <Link to={`/item/${gear.id}`} className="hover:text-[#28B49E] transition-colors">
-            <h3 className="font-heading font-bold text-sm text-[#134252] line-clamp-2">
+          <Link
+            to={`/item/${gear.id}`}
+            className="block group-hover:text-[#067D62] transition-colors"
+          >
+            <h3 className="font-heading font-bold text-sm text-[#162024] leading-snug line-clamp-2">
               {gear.title}
             </h3>
           </Link>
-          <p className="text-[11px] text-slate-500 mt-1 truncate">
-            Owner: <strong className="text-[#134252]">{gear.owner_name || 'Member'}</strong>
+          <p className="text-[11px] text-[#536268] mt-1.5 truncate">
+            Owner: <strong className="text-[#134454] font-semibold">{gear.owner_name || 'Member'}</strong>
           </p>
-          <p className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5 truncate">
-            <span className="material-symbols-outlined text-[13px] text-[#28B49E]">
-              location_on
-            </span>
+          <p className="text-[11px] text-[#536268] flex items-center gap-1 mt-0.5 truncate">
+            <MapPin className="w-3.5 h-3.5 text-[#067D62] shrink-0" strokeWidth={2} />
             <span className="truncate">{gear.pickup_location}</span>
           </p>
         </div>
 
-        <div className="pt-2.5 border-t border-slate-100 flex flex-col gap-2.5">
+        <div className="pt-3 border-t border-[#134454]/10 flex flex-col gap-2.5">
           <div className="flex items-end justify-between gap-2">
-            <div>
-              <span className="font-heading font-extrabold text-base text-[#134252]">
-                ₹{Number(gear.price_per_day || 0).toLocaleString('en-IN')}
-              </span>
-              <span className="text-[10px] text-slate-500 font-semibold">/day</span>
-              <span className="block text-[10px] font-bold text-[#067D62]">
-                Pay ₹{upfront.toLocaleString('en-IN')} upfront
+            <div className="tabular-nums">
+              <div className="flex items-baseline gap-1">
+                <span className="font-heading font-bold text-base text-[#134454]">
+                  ₹{Number(gear.price_per_day || 0).toLocaleString('en-IN')}
+                </span>
+                <span className="text-[11px] text-[#536268] font-medium">/day</span>
+              </div>
+              <span className="block text-[10px] font-semibold text-[#067D62] mt-0.5">
+                Pay ₹{upfront.toLocaleString('en-IN')} upfront (50%)
               </span>
             </div>
 
@@ -84,51 +93,53 @@ export default function GearListingCard({ gear, isOwner = false, onDelete }) {
                   onDelete(gear);
                 }}
                 title="Delete listing"
-                className="p-1.5 rounded-lg bg-[#E2664B]/10 hover:bg-[#E2664B] text-[#E2664B] hover:text-white transition-colors"
+                aria-label="Delete listing"
+                className="p-2 rounded-xl bg-[#D9674A]/10 hover:bg-[#D9674A] text-[#D9674A] hover:text-white transition-colors active:scale-[0.96]"
               >
-                <span className="material-symbols-outlined text-[16px]">delete</span>
+                <Trash2 className="w-4 h-4" strokeWidth={2} />
               </button>
             )}
           </div>
 
           {cartItem ? (
             <div className="flex items-center justify-between gap-1.5">
-              <div className="inline-flex items-center rounded-xl border border-[#134252]/20 bg-[#F8FAFC] overflow-hidden">
+              <div className="inline-flex items-center rounded-xl border border-[#134454]/15 bg-[#FAF7F1] overflow-hidden">
                 <button
                   type="button"
                   onClick={(e) => handleDaysChange(e, -1)}
-                  className="px-2 py-1.5 text-xs font-extrabold text-[#134252] hover:bg-slate-200"
+                  className="p-2 text-[#134454] hover:bg-[#EFEAE0] transition-colors"
                   aria-label="Decrease rental days"
                 >
-                  −
+                  <Minus className="w-3.5 h-3.5" strokeWidth={2.2} />
                 </button>
-                <span className="px-2 text-[11px] font-extrabold text-[#134252] whitespace-nowrap">
+                <span className="px-2 text-[11px] font-bold text-[#134454] whitespace-nowrap tabular-nums">
                   {cartItem.rentalDays || 1} Day{(cartItem.rentalDays || 1) > 1 ? 's' : ''}
                 </span>
                 <button
                   type="button"
                   onClick={(e) => handleDaysChange(e, 1)}
-                  className="px-2 py-1.5 text-xs font-extrabold text-[#134252] hover:bg-slate-200"
+                  className="p-2 text-[#134454] hover:bg-[#EFEAE0] transition-colors"
                   aria-label="Increase rental days"
                 >
-                  +
+                  <Plus className="w-3.5 h-3.5" strokeWidth={2.2} />
                 </button>
               </div>
               <Link
                 to="/cart"
                 onClick={(e) => e.stopPropagation()}
-                className="flex-1 py-2 px-2.5 rounded-xl bg-[#28B49E] hover:bg-[#219986] text-white text-[11px] font-extrabold text-center whitespace-nowrap transition-colors"
+                className="flex-1 py-2 px-2.5 rounded-xl bg-[#067D62] hover:bg-[#056550] active:scale-[0.98] text-white text-[11px] font-bold text-center whitespace-nowrap transition-all inline-flex items-center justify-center gap-1 group/btn"
               >
-                Go to Bag →
+                <span>Go to Bag</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5" />
               </Link>
             </div>
           ) : (
             <button
               type="button"
               onClick={handleAddToCart}
-              className="w-full py-2.5 px-3 rounded-xl bg-[#134252] hover:bg-[#28B49E] text-white font-extrabold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-xs"
+              className="w-full py-2.5 px-3 rounded-xl bg-[#134454] hover:bg-[#0D313D] active:scale-[0.98] text-[#FAF5EC] font-bold text-xs transition-all flex items-center justify-center gap-1.5"
             >
-              <span className="material-symbols-outlined text-[16px]">shopping_bag</span>
+              <ShoppingBag className="w-3.5 h-3.5 text-[#F2B134]" strokeWidth={2} />
               <span>Add to Cart</span>
             </button>
           )}

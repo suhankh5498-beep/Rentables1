@@ -62,8 +62,8 @@ function AppContent() {
     <div
       className={
         isAuthScreen
-          ? 'min-h-screen bg-[#F8FAFC] text-[#134252] antialiased selection:bg-[#28B49E] selection:text-white'
-          : 'min-h-screen flex flex-col bg-[#F3F4F6] text-[#1E2A2F] antialiased pb-20 md:pb-0 selection:bg-[#F2B134] selection:text-[#134454]'
+          ? 'min-h-screen bg-[#F7F4EE] text-[#134454] antialiased selection:bg-[#28B49E] selection:text-white'
+          : 'min-h-screen flex flex-col bg-[#F7F4EE] text-[#162024] antialiased pb-20 md:pb-0 selection:bg-[#F2B134] selection:text-[#134454]'
       }
     >
       {!isAuthScreen && <Navbar />}

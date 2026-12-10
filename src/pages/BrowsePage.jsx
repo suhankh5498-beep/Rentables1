@@ -208,8 +208,10 @@ export default function BrowsePage() {
           {CATEGORY_OPTIONS.map((c) => (
             <label
               key={c.id}
-              className={`flex items-center gap-2 text-xs cursor-pointer py-1.5 px-2.5 rounded-lg transition-colors ${
-                category === c.id ? 'bg-[#134454] text-[#FAF5EC] font-bold' : 'hover:bg-[#F3F4F6]'
+              className={`flex items-center gap-2 text-xs cursor-pointer py-2 px-3 rounded-xl transition-all ${
+                category === c.id
+                  ? 'bg-[#134454] text-[#FAF5EC] font-bold'
+                  : 'text-[#162024] hover:bg-[#FAF7F1]'
               }`}
             >
               <input
@@ -234,7 +236,7 @@ export default function BrowsePage() {
           <select
             value={selectedStore}
             onChange={(e) => setSelectedStore(e.target.value)}
-            className="w-full px-3 py-2 rounded-xl bg-[#F3F4F6] border border-[#134454]/15 text-xs font-bold text-[#1E2A2F] focus:outline-none"
+            className="w-full px-3 py-2 rounded-xl bg-[#FAF7F1] border border-[#134454]/15 text-xs font-semibold text-[#162024] focus:outline-none focus:border-[#134454]"
           >
             <option value="all">All Verified Stores ({stores.length})</option>
             {stores.map((s) => (
@@ -255,7 +257,7 @@ export default function BrowsePage() {
           <select
             value={selectedBrand}
             onChange={(e) => setSelectedBrand(e.target.value)}
-            className="w-full px-3 py-2 rounded-xl bg-[#F3F4F6] border border-[#134454]/15 text-xs font-bold text-[#1E2A2F] focus:outline-none"
+            className="w-full px-3 py-2 rounded-xl bg-[#FAF7F1] border border-[#134454]/15 text-xs font-semibold text-[#162024] focus:outline-none focus:border-[#134454]"
           >
             <option value="all">All Brands</option>
             {brands.map((b) => (
@@ -310,7 +312,7 @@ export default function BrowsePage() {
   const totalMatches = filteredProducts.length + filteredApprovedGear.length;
 
   return (
-    <main className="max-w-7xl mx-auto px-3 sm:px-6 py-5 w-full flex-1 flex flex-col lg:flex-row gap-5">
+    <main className="max-w-7xl mx-auto px-3 sm:px-6 py-6 w-full flex-1 flex flex-col lg:flex-row gap-6 rbl-enter-up">
       {/* Desktop Sticky Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0">
         <div className="sticky top-[120px] bg-white rounded-2xl border border-[#134454]/12 p-5 shadow-xs">
@@ -321,15 +323,15 @@ export default function BrowsePage() {
       {/* Main Catalog Area */}
       <section className="flex-1 flex flex-col gap-4 min-w-0">
         {/* Top Result Bar */}
-        <div className="bg-white rounded-2xl border border-[#134454]/12 px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+        <div className="bg-white rounded-2xl border border-[#134454]/12 px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
           <div>
-            <h1 className="font-heading font-extrabold text-base sm:text-lg text-[#1E2A2F]">
+            <h1 className="font-heading font-bold text-lg sm:text-xl text-[#134454] tracking-[-0.02em]">
               {category === 'all'
                 ? 'Live Multi-Vendor Catalog'
                 : `${category.charAt(0).toUpperCase() + category.slice(1)} Store`}
             </h1>
-            <p className="text-xs text-[#1E2A2F]/65">
-              Showing <strong>{filteredProducts.length}</strong> product(s) • Realtime stock enabled
+            <p className="text-xs text-[#536268] tabular-nums mt-0.5">
+              Showing <strong className="text-[#134454]">{filteredProducts.length}</strong> product(s) • Realtime stock enabled
             </p>
           </div>
 

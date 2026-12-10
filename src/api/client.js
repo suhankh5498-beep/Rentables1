@@ -64,6 +64,20 @@ export const RentablesAPI = {
       body: JSON.stringify(payload)
     }),
 
+  initiateKyc: (payload) =>
+    request('/api/kyc/initiate', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+
+  verifyKycOtp: (payload) =>
+    request('/api/kyc/verify', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+
+  getKycStatus: () => request('/api/kyc/status', { method: 'GET' }),
+
   submitListingRequest: (payload) =>
     request('/api/listings/request', {
       method: 'POST',
