@@ -1,10 +1,14 @@
 import { createClient } from '@supabase/supabase-js';
 
-export const SUPABASE_URL =
-  import.meta.env?.VITE_SUPABASE_URL || 'https://xxwwduprngfwgnfxpnqg.supabase.co';
-export const SUPABASE_PUBLISHABLE_KEY =
+export const SUPABASE_URL = (
+  import.meta.env?.VITE_SUPABASE_URL || 'https://arruzxjnrfcnyhvneway.supabase.co'
+)
+  .trim()
+  .replace(/\/+$/, '');
+export const SUPABASE_PUBLISHABLE_KEY = (
   import.meta.env?.VITE_SUPABASE_ANON_KEY ||
-  'sb_publishable_YXWC2jnWuUoxm0nAdu4lzA_P101L7r4';
+  'sb_publishable_5LcQy5d1DMABoUHi5ULX6w_crmOQigb'
+).trim();
 
 /**
  * Shared Supabase browser client configured with PKCE OAuth flow,

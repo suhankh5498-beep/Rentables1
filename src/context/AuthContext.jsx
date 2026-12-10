@@ -8,6 +8,14 @@ import { ADMIN_EMAILS, ADMIN_EMAIL, isAdminEmail } from '../lib/admin';
 const AuthContext = createContext(null);
 export { ADMIN_EMAILS, ADMIN_EMAIL, isAdminEmail };
 
+function getAuthCallbackUrl(query = '') {
+  const origin =
+    typeof window !== 'undefined' && window.location?.origin
+      ? window.location.origin.replace(/\/+$/, '')
+      : (import.meta.env?.VITE_APP_URL || 'http://localhost:3000').trim().replace(/\/+$/, '');
+  return `${origin}/auth/callback${query}`;
+}
+
 export function mapAuthError(err) {
   const raw = String(err?.message || err?.error_description || err || '').trim();
   const lower = raw.toLowerCase();
@@ -211,7 +219,7 @@ export function AuthProvider({ children }) {
         data: {
           full_name: cleanName
         },
-        emailRedirectTo: `${window.location.origin.replace(/\/+$/, '')}/auth/callback`
+        emailRedirectTo: getAuthCallbackUrl()
       }
     });
     if (error) throw new Error(mapAuthError(error));
@@ -236,7 +244,7 @@ export function AuthProvider({ children }) {
       type: 'signup',
       email: String(email || '').trim(),
       options: {
-        emailRedirectTo: `${window.location.origin.replace(/\/+$/, '')}/auth/callback`
+        emailRedirectTo: getAuthCallbackUrl()
       }
     });
     if (error) throw new Error(mapAuthError(error));
@@ -247,14 +255,14 @@ export function AuthProvider({ children }) {
     const enabled = await checkGoogleProvider();
     if (enabled === false) {
       throw new Error(
-        'Google Sign-In is not enabled for this deployment. Use Email Sign-In below, or enable Google in Supabase Authentication → Providers.'
+        'Google Sign-In is disabled on this Supabase project (arruzxjnrfcnyhvneway). Enable Google in Supabase Authentication → Providers or log in with Email below.'
       );
     }
 
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: `${window.location.origin.replace(/\/+$/, '')}/auth/callback`,
+        redirectTo: getAuthCallbackUrl(),
         queryParams: {
           access_type: 'offline',
           prompt: 'select_account'
@@ -267,7 +275,7 @@ export function AuthProvider({ children }) {
 
   const resetPassword = useCallback(async (email) => {
     const { error } = await supabase.auth.resetPasswordForEmail(String(email || '').trim(), {
-      redirectTo: `${window.location.origin}/auth/callback?type=recovery`
+      redirectTo: getAuthCallbackUrl('?type=recovery')
     });
     if (error) throw new Error(mapAuthError(error));
     return true;

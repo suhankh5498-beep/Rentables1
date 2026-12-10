@@ -42,8 +42,14 @@ export default function AuthCallbackPage() {
         if (!sessionRes?.session && authCode) {
           const { data: exchanged, error: exchangeErr } =
             await supabase.auth.exchangeCodeForSession(authCode);
-          if (exchangeErr) throw exchangeErr;
-          sessionRes = exchanged;
+          if (exchangeErr) {
+            // If detectSessionInUrl already consumed the one-time code, re-check getSession
+            const { data: retrySession } = await supabase.auth.getSession();
+            if (!retrySession?.session) throw exchangeErr;
+            sessionRes = retrySession;
+          } else {
+            sessionRes = exchanged;
+          }
         }
 
         if (!active) return;
