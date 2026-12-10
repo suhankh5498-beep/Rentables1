@@ -204,7 +204,7 @@ export function AuthProvider({ children }) {
         data: {
           full_name: cleanName
         },
-        emailRedirectTo: `${(import.meta.env?.VITE_APP_URL || window.location.origin).replace(/\/+$/, '')}/auth/callback`
+        emailRedirectTo: `${window.location.origin.replace(/\/+$/, '')}/auth/callback`
       }
     });
     if (error) throw new Error(mapAuthError(error));
@@ -229,7 +229,7 @@ export function AuthProvider({ children }) {
       type: 'signup',
       email: String(email || '').trim(),
       options: {
-        emailRedirectTo: `${(import.meta.env?.VITE_APP_URL || window.location.origin).replace(/\/+$/, '')}/auth/callback`
+        emailRedirectTo: `${window.location.origin.replace(/\/+$/, '')}/auth/callback`
       }
     });
     if (error) throw new Error(mapAuthError(error));
@@ -247,7 +247,7 @@ export function AuthProvider({ children }) {
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: `${(import.meta.env?.VITE_APP_URL || window.location.origin).replace(/\/+$/, '')}/auth/callback`,
+        redirectTo: `${window.location.origin.replace(/\/+$/, '')}/auth/callback`,
         queryParams: {
           access_type: 'offline',
           prompt: 'select_account'

@@ -15,10 +15,11 @@ function getConfig() {
     gmailPass: (process.env.GMAIL_APP_PASSWORD || '').trim(),
     adminEmail: adminEmails.join(', '),
     adminEmails,
-    appBaseUrl: (process.env.APP_URL || process.env.APP_BASE_URL || 'http://localhost:3000').replace(
-      /\/+$/,
-      ''
-    )
+    appBaseUrl: (
+      process.env.APP_URL ||
+      process.env.APP_BASE_URL ||
+      (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000')
+    ).replace(/\/+$/, '')
   };
 }
 

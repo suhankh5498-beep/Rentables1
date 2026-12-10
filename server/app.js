@@ -16,6 +16,11 @@ const allowedOrigins = new Set(
     'http://localhost:3000',
     'http://localhost:4000',
     'https://rentables-marketplace.vercel.app',
+    'https://rentables1.vercel.app',
+    process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : null,
     process.env.VITE_APP_URL,
     process.env.APP_URL,
     process.env.APP_BASE_URL
