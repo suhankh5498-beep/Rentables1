@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { markFreshLoginIntro, mapAuthError, useAuth } from '../context/AuthContext';
@@ -8,6 +8,7 @@ export default function AuthCallbackPage() {
   const location = useLocation();
   const navigate = useNavigate();
   const { updatePassword } = useAuth();
+  const handledRef = useRef(false);
 
   const [statusText, setStatusText] = useState('Completing secure sign-in...');
   const [recoveryMode, setRecoveryMode] = useState(false);
@@ -16,6 +17,8 @@ export default function AuthCallbackPage() {
   const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
+    if (handledRef.current) return undefined;
+    handledRef.current = true;
     let active = true;
 
     async function completeCallback() {
@@ -29,6 +32,11 @@ export default function AuthCallbackPage() {
         hashParams.get('error');
 
       if (oauthError) {
+        console.error('[Rentables OAuth Callback Error]:', {
+          error: searchParams.get('error') || hashParams.get('error'),
+          description: oauthError,
+          origin: window.location.origin
+        });
         navigate(`/login?error=${encodeURIComponent(oauthError)}`, { replace: true });
         return;
       }
@@ -37,13 +45,17 @@ export default function AuthCallbackPage() {
       const flowType = searchParams.get('type') || hashParams.get('type');
 
       try {
-        // Check if detectSessionInUrl already hydrated the session or exchange PKCE code explicitly
+        // Give detectSessionInUrl a brief tick to finish if already in flight, avoiding double PKCE exchange
         let { data: sessionRes } = await supabase.auth.getSession();
+        if (!sessionRes?.session && authCode) {
+          await new Promise((r) => setTimeout(r, 120));
+          ({ data: sessionRes } = await supabase.auth.getSession());
+        }
+
         if (!sessionRes?.session && authCode) {
           const { data: exchanged, error: exchangeErr } =
             await supabase.auth.exchangeCodeForSession(authCode);
           if (exchangeErr) {
-            // If detectSessionInUrl already consumed the one-time code, re-check getSession
             const { data: retrySession } = await supabase.auth.getSession();
             if (!retrySession?.session) throw exchangeErr;
             sessionRes = retrySession;
