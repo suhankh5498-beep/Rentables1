@@ -1,0 +1,21 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+.vercel/
+.vite_verify/
+
+# Environment secrets
+.env
+.env.local
+.env.*.local
+
+# Local runtime data & logs
+data/db.json
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+.vercel
+.env*

@@ -1,0 +1,24 @@
+# Dependencies & local build caches
+node_modules/
+dist/
+.next/
+.vite_verify/
+
+# Environment secrets (configure in Vercel Dashboard instead)
+.env
+.env.local
+.env.*.local
+
+# Local runtime data & non-app legacy exports (root-only)
+data/
+screens/
+scripts/
+/*.png
+/*.html
+!index.html
+refactor.js
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log

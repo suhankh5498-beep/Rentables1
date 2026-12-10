@@ -1,0 +1,33 @@
+{
+  "name": "rentables-marketplace",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "RENTABLES Hyperlocal Rental Marketplace — Pure JavaScript (React JS + Node/Express ESM + Supabase)",
+  "main": "server/local.js",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"node server/local.js\" \"vite\"",
+    "dev:web": "vite",
+    "dev:api": "node server/local.js",
+    "build": "vite build",
+    "start": "node server/local.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "lucide-react": "^0.460.0",
+    "nodemailer": "^6.10.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.2.5",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "vite": "^5.4.21"
+  }
+}
