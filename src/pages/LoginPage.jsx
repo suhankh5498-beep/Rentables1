@@ -2,6 +2,10 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth, mapAuthError } from '../context/AuthContext';
 import { RentablesTriangleMark } from '../components/RentablesLogoAnimated';
+import { SUPABASE_URL } from '../lib/supabase';
+
+const SUPABASE_PROJECT_REF = SUPABASE_URL.replace(/^https?:\/\//, '').split('.')[0];
+const SUPABASE_AUTH_CALLBACK_URL = `${SUPABASE_URL}/auth/v1/callback`;
 
 function GoogleGIcon() {
   return (
@@ -399,7 +403,7 @@ export default function LoginPage() {
                       <p className="text-[#134252]/80 leading-relaxed">
                         Enable Google in{' '}
                         <a
-                          href="https://supabase.com/dashboard/project/arruzxjnrfcnyhvneway/auth/providers"
+                          href={`https://supabase.com/dashboard/project/${SUPABASE_PROJECT_REF}/auth/providers`}
                           target="_blank"
                           rel="noreferrer"
                           className="font-bold underline text-[#134252]"
@@ -410,14 +414,12 @@ export default function LoginPage() {
                       </p>
                       <div className="flex items-center gap-1.5 bg-white/90 rounded-lg px-2 py-1 border border-[#F4A255]/30">
                         <code className="text-[10px] truncate flex-1 text-slate-700">
-                          https://arruzxjnrfcnyhvneway.supabase.co/auth/v1/callback
+                          {SUPABASE_AUTH_CALLBACK_URL}
                         </code>
                         <button
                           type="button"
                           onClick={() => {
-                            navigator.clipboard?.writeText(
-                              'https://arruzxjnrfcnyhvneway.supabase.co/auth/v1/callback'
-                            );
+                            navigator.clipboard?.writeText(SUPABASE_AUTH_CALLBACK_URL);
                             setCopiedCallback(true);
                             setTimeout(() => setCopiedCallback(false), 2000);
                           }}

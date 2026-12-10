@@ -240,7 +240,7 @@ export function AuthProvider({ children }) {
     const enabled = await checkGoogleProvider();
     if (enabled === false) {
       throw new Error(
-        'Google Sign-In is disabled on this Supabase project (arruzxjnrfcnyhvneway). Enable Google in Supabase Authentication → Providers or log in with Email below.'
+        'Google Sign-In is not enabled for this deployment. Use Email Sign-In below, or enable Google in Supabase Authentication → Providers.'
       );
     }
 

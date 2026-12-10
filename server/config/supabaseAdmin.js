@@ -4,7 +4,7 @@ import ws from 'ws';
 export const SUPABASE_URL = (
   process.env.SUPABASE_URL ||
   process.env.VITE_SUPABASE_URL ||
-  'https://arruzxjnrfcnyhvneway.supabase.co'
+  'https://xxwwduprngfwgnfxpnqg.supabase.co'
 )
   .trim()
   .replace(/\/+$/, '');
@@ -13,7 +13,7 @@ const SERVICE_OR_ANON_KEY = (
   process.env.SUPABASE_SERVICE_ROLE_KEY ||
   process.env.SUPABASE_PUBLISHABLE_KEY ||
   process.env.VITE_SUPABASE_ANON_KEY ||
-  'sb_publishable_5LcQy5d1DMABoUHi5ULX6w_crmOQigb'
+  'sb_publishable_YXWC2jnWuUoxm0nAdu4lzA_P101L7r4'
 ).trim();
 
 export const hasServiceRoleKey = Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY?.trim());
